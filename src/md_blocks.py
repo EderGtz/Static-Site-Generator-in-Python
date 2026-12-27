@@ -14,15 +14,23 @@ class BlockType(Enum):
     HR = "hr"
 
 def markdown_to_blocks(text):
-    """Split raw Markdown text into a list of cleaned block strings."""
-    blocks_splitted = text.split("\n\n")
-    filtered_blocks = []
-    for block in blocks_splitted:
-        block = block.strip()
-        if block == "":
+    """Split raw Markdown text into a list of cleaned block strings.
+
+    A blank line ends a block, except inside a fenced code block."""
+    blocks = []
+    current_block = []
+    inside_code = False
+    for line in text.split("\n"):
+        #A line like ```code``` opens and closes the fence by itself
+        if line.strip().startswith("```") and line.count("```") == 1:
+            inside_code = not inside_code
+        if line == "" and not inside_code:
+            blocks.append("\n".join(current_block).strip())
+            current_block = []
             continue
-        filtered_blocks.append(block)
-    return filtered_blocks
+        current_block.append(line)
+    blocks.append("\n".join(current_block).strip())
+    return [block for block in blocks if block != ""]
 
 def block_to_block_type(md_block):
     """Determine the BlockType of a specific Markdown block string."""
@@ -40,11 +48,11 @@ def block_to_block_type(md_block):
                 return BlockType.PARAGRAPH
         return BlockType.QUOTE
     #unordered list
-    if md_block.startswith("- "):
+    if md_block.startswith(("- ", "* ")):
         for line in block_splitted:
             if line == "":
                 continue
-            if not line.startswith("- "):
+            if not line.startswith(("- ", "* ")):
                 return BlockType.PARAGRAPH
         return BlockType.UNORDERED_LIST
     #ordered list

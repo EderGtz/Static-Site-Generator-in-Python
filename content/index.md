@@ -148,7 +148,12 @@ bidirectional sync · convergence strategy (converges inbound polling over outbo
 HMAC-SHA256 signature verification on every payload
 ```
 
-* **HMAC-SHA256** signature verification for cryptographic validation of each payload * Real-time client updates consumed from multiple **Kafka** producers, routed to downstream systems by payload type * Bidirectional race conditions resolved with a convergence strategy that prioritizes inbound polling over outbound stock pushes * Warehouse cross-referencing system with isolated per-client execution loops — a single API failure never halts global sync * Diff-based change detection + persistent **MongoDB** TTL cache to reduce API calls * Generic HTTP retry utility with exponential backoff for 429 / 5xx handling
+* **HMAC-SHA256** signature verification for cryptographic validation of each payload
+* Real-time client updates consumed from multiple **Kafka** producers, routed to downstream systems by payload type
+* Bidirectional race conditions resolved with a convergence strategy that prioritizes inbound polling over outbound stock pushes
+* Warehouse cross-referencing system with isolated per-client execution loops — a single API failure never halts global sync
+* Diff-based change detection + persistent **MongoDB** TTL cache to reduce API calls
+* Generic HTTP retry utility with exponential backoff for 429 / 5xx handling
 
 ### Stream-Based ETL — SAT Tax Blacklist
 
@@ -178,11 +183,8 @@ The pipeline is deliberately memory-conscious: it processes records in streams r
 ## Engineering principles
 
 * **Reliability** — retries, backoff, failure isolation.
-
 * **Consistency** — idempotency, convergence, diff-based updates.
-
 * **Observability** — metrics, validation, data-quality checks.
-
 * **Performance** — streaming, batching, memory-conscious processing.
 
 ## Technical capabilities

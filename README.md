@@ -22,7 +22,7 @@ The engine follows a linear data transformation pipeline to ensure data integrit
 * **Language:** Python 3.
 * **Architecture:** Separation of concerns using an intermediate representation (`TextNode`) before final HTML rendering.
 * **Concepts Applied:**
-    * **Unit Testing:** Rigorous testing using the `unittest` framework to ensure parsing accuracy and edge-case handling. 71 tests created. 
+    * **Unit Testing:** Rigorous testing using the `unittest` framework to ensure parsing accuracy and edge-case handling. 78 tests created. 
     * **Regex (Regular Expressions):** Advanced pattern matching for parsing Markdown syntax into internal nodes.
     * **Recursion:** Depth-first traversal for both HTML tree rendering and directory processing.
 

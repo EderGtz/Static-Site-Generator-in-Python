@@ -125,7 +125,7 @@ SSG/
 
 ## Testing
 
-The project includes **71 unit tests** built with Python's `unittest` framework, covering:
+The project includes **78 unit tests** built with Python's `unittest` framework, covering:
 
 - HTML node rendering (LeafNode, ParentNode, nested trees)
 - TextNode conversion and equality

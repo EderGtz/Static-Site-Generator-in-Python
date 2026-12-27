@@ -3,6 +3,9 @@
 import re
 from textnode import TextNode, TextType
 
+#An underscore inside a word, like snake_case, is not a delimiter
+ITALIC_PATTERN = r"(?<!\w)_(?=\S)(.+?)(?<=\S)_(?!\w)"
+
 def text_to_textnodes(text):
     """Convert raw text into a list of processed TextNodes."""
     text_node = TextNode(text, TextType.TEXT)
@@ -10,10 +13,11 @@ def text_to_textnodes(text):
     # so underscores inside URLs are never consumed by delimiter splitting.
     link_removed = split_nodes_link([text_node])
     image_removed = split_nodes_image(link_removed)
-    bold_removed = split_nodes_delimiter(image_removed, "**", TextType.BOLD)
+    # Code goes before bold and italic, because its content is literal
+    code_removed = split_nodes_delimiter(image_removed, "`", TextType.CODE)
+    bold_removed = split_nodes_delimiter(code_removed, "**", TextType.BOLD)
     italic_removed = split_nodes_delimiter(bold_removed, "_", TextType.ITALIC)
-    code_removed = split_nodes_delimiter(italic_removed, "`", TextType.CODE)
-    return code_removed
+    return italic_removed
 
 def split_nodes_delimiter(old_nodes, delimiter, text_type):
     '''This function creates TextNodes from raw markdown strings by dividing 
@@ -27,7 +31,10 @@ def split_nodes_delimiter(old_nodes, delimiter, text_type):
             new_nodes.append(node)
             continue
         split_nodes = []
-        parts = node.text.split(delimiter)
+        if delimiter == "_":
+            parts = re.split(ITALIC_PATTERN, node.text)
+        else:
+            parts = node.text.split(delimiter)
         if len(parts) == 1:
             new_nodes.append(node)
             continue

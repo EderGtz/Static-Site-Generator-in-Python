@@ -78,14 +78,10 @@ docs/ (output)
 ├── template.html               # HTML template with {{ Title }} / {{ Content }}
 ├── docs/                       # generated output (git-ignored)
 └── main.sh / build.sh          # shell wrappers to run the generator
-</code></pre><h2>Testing</h2><p>The project includes <b>71 unit tests</b> built with Python's <code>unittest</code> framework, covering:</p><ul><li>HTML node rendering (LeafNode, ParentNode, nested trees)</li><li>TextNode conversion and equality</li><li>Markdown block classification</li><li>Inline Markdown parsing (bold, italic, code, links, images)</li><li>End-to-end Markdown-to-HTML conversion</li></ul><p>Tests ensure parsing accuracy and edge-case handling across the entire pipeline.</p><h2>Technical Concepts Applied</h2><ul><li><b>Composite Pattern</b> — recursive HTML tree rendering via node hierarchy</li><li><b>Regex (Regular Expressions)</b> — advanced pattern matching for Markdown syntax</li><li><b>Recursion</b> — depth-first directory traversal and HTML tree generation</li><li><b>Separation of Concerns</b> — intermediate TextNode representation decouples parsing from rendering</li><li><b>Object-Oriented + Functional</b> — OOP for node structures, functional style for transformation pipelines</li></ul><h2>Usage</h2><p>Build the site from <code>content/</code> to <code>docs/</code>:</p><pre><code>ash
-python3 src/main.py
-</code></pre><p>Or use the shell wrapper:</p><pre><code>ash
-./main.sh
-</code></pre><p>Serve the output locally:</p><pre><code>ash
-cd docs && python3 -m http.server 8888
-</code></pre><p>The generator accepts an optional basepath argument for deploying to subdirectories:</p><pre><code>ash
-python3 src/main.py /my-site/
+</code></pre><h2>Testing</h2><p>The project includes <b>78 unit tests</b> built with Python's <code>unittest</code> framework, covering:</p><ul><li>HTML node rendering (LeafNode, ParentNode, nested trees)</li><li>TextNode conversion and equality</li><li>Markdown block classification</li><li>Inline Markdown parsing (bold, italic, code, links, images)</li><li>End-to-end Markdown-to-HTML conversion</li></ul><p>Tests ensure parsing accuracy and edge-case handling across the entire pipeline.</p><h2>Technical Concepts Applied</h2><ul><li><b>Composite Pattern</b> — recursive HTML tree rendering via node hierarchy</li><li><b>Regex (Regular Expressions)</b> — advanced pattern matching for Markdown syntax</li><li><b>Recursion</b> — depth-first directory traversal and HTML tree generation</li><li><b>Separation of Concerns</b> — intermediate TextNode representation decouples parsing from rendering</li><li><b>Object-Oriented + Functional</b> — OOP for node structures, functional style for transformation pipelines</li></ul><h2>Usage</h2><p>Build the site from <code>content/</code> to <code>docs/</code>:</p><pre><code>python3 src/main.py
+</code></pre><p>Or use the shell wrapper:</p><pre><code>./main.sh
+</code></pre><p>Serve the output locally:</p><pre><code>cd docs && python3 -m http.server 8888
+</code></pre><p>The generator accepts an optional basepath argument for deploying to subdirectories:</p><pre><code>python3 src/main.py /my-site/
 </code></pre><h2>Repository</h2><p><a href="https://github.com/EderGtz/Static-Site-Generator-in-Python">github.com/EderGtz/Static-Site-Generator-in-Python</a></p><p>This portfolio is generated with the same SSG.</p></div></section>
 </main>
   </body>

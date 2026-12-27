@@ -78,8 +78,11 @@ def heading_to_html_node(text):
 
 
 def code_to_html_node(text):
-    """Convert a code block into <pre><code> HTML nodes."""        
-    text = text[4:-3]
+    """Convert a code block into <pre><code> HTML nodes."""
+    text = text[3:-3]
+    #The rest of the opening line is the language, not part of the code
+    if "\n" in text:
+        text = text.split("\n", 1)[1]
     text_node = TextNode(text, TextType.TEXT)
     child = text_node_to_html_node(text_node)
     code = ParentNode("code", [child])
