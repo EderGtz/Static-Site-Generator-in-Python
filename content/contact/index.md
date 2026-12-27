@@ -1,20 +1,16 @@
 ---
-description: Contact — backend engineering opportunities in event-driven systems, integrations, and data-intensive applications.
+description: Contact Eder Gutiérrez, backend engineer working on event-driven systems, integrations, and data pipelines.
 ---
 
 # Contact Me
 
 [< Back Home](/)
 
-I'm looking for backend engineering opportunities involving event-driven systems, integrations, and data-intensive applications. If your team works with data pipelines, API integrations, or stream processing, let's connect.
+Working on something with event-driven systems, integrations, or data pipelines? I'm always happy to talk shop.
 
 ## Email
 
 [gutierrezeder64@gmail.com](mailto:gutierrezeder64@gmail.com)
-
-## Phone
-
-+52 999 507 5691
 
 ## Social
 

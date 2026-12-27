@@ -38,7 +38,7 @@ This portfolio is generated with the same SSG.
 
 **Stack:** Python, unittest, Regex
 
-[View on GitHub](https://github.com/EderGtz/SSG)
+[View on GitHub](https://github.com/EderGtz/Static-Site-Generator-in-Python)
 
 ---
 
@@ -48,7 +48,7 @@ This portfolio is generated with the same SSG.
 
 **Stack:** Python, Watchdog, PyCryptodome, AES-256-EAX, RSA-2048
 
-[View on GitHub](https://github.com/EderGtz/CipherHook-File-Encrypt)
+[View on GitHub](https://github.com/EderGtz/CipherHook-OS-Level-File-Encryption)
 
 ---
 
