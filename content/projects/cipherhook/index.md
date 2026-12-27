@@ -14,7 +14,7 @@ An OS-level file encryption daemon built in Python. It uses the `watchdog` libra
 
 CipherHook is an event-driven background service (daemon) that watches a directory tree and encrypts new files transparently. The primary goal is to combine the speed of symmetric encryption (AES) with the key-exchange security of asymmetric encryption (RSA), eliminating the performance bottleneck of RSA-only encryption and the key distribution problem of AES-only systems.
 
-The system runs as a `watchdog` observer that triggers on file close events, encrypts the file in-place using a randomly generated session key, and then destroys the original plaintext. Encrypted files receive a `.ederLockAlgorithm` suffix to prevent re-encryption loops.
+The system runs as a `watchdog` observer that triggers on file close events, encrypts the file in-place using a randomly generated session key, and then destroys the original plaintext. Encrypted files receive a `.ederLockAlgorithm` suffix, added to the full file name, to prevent re-encryption loops. Existing files are never overwritten.
 
 ## Architecture
 
@@ -32,7 +32,7 @@ User creates file in watched directory
 +-----------------------------+
 |  Encryption Engine          |
 |  1. Generate random         |
-|     16-byte session key     |
+|     32-byte session key     |
 |  2. Compress with zlib      |
 |  3. AES-256-EAX encrypt     |
 +-----------------------------+
@@ -67,7 +67,7 @@ User creates file in watched directory
 
 The encryption workflow combines two algorithms to get the best of both:
 
-1. **AES-256-EAX (symmetric):** A random 16-byte session key is generated for each file. The file content is compressed with `zlib` and encrypted with AES in EAX mode, which provides both confidentiality and authenticity (the tag verifies the data wasn't tampered with).
+1. **AES-256-EAX (symmetric):** A random 32-byte session key is generated for each file. The file content is compressed with `zlib` and encrypted with AES in EAX mode, which provides both confidentiality and authenticity (the tag verifies the data wasn't tampered with).
 
 2. **RSA-2048 (asymmetric):** The session key itself is encrypted with the RSA public key. To decrypt a file you need the RSA private key -- without it, the AES session key cannot be recovered and the file stays locked.
 
@@ -86,7 +86,7 @@ A custom suffix filter (`.ederLockAlgorithm`) prevents the daemon from trying to
 The `encrypt()` function:
 - Reads the plaintext file
 - Compresses it with `zlib`
-- Generates a fresh 16-byte AES session key via get_random_bytes
+- Generates a fresh 32-byte AES session key via get_random_bytes
 - Encrypts the compressed data with AES-256-EAX
 - Encrypts the session key with RSA-2048 public key
 - Packages everything into a Base64 payload
@@ -151,7 +151,7 @@ Launch the main script:
 python main.py
 ```
 
-The daemon generates RSA key pairs on first run (if they don't exist) and then starts monitoring the configured directory. Follow the on-screen prompts to configure the watched directory and encryption/decryption mode.
+Generate the RSA keys from the menu first (option 3), then choose the directory to watch and whether to encrypt or decrypt.
 
 ## Repository
 
